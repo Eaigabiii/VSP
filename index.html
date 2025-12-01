@@ -20,39 +20,38 @@
                 extend: {
                     colors: {
                         vsp: {
-                            dark: '#0a0a0a',    
-                            primary: '#0F172A', 
-                            accent: '#B8860B',  
-                            light: '#ffffff',
-                            gray: '#F3F4F6'
+                            dark: '#020617',    // Azul Quase Preto (Fundo Principal)
+                            card: '#0f172a',    // Azul Escuro (Cards)
+                            gray: '#1e293b',    // Cinza Azulado (Seções Secundárias)
+                            orange: '#f97316',  // Laranja VSP (Botões e Destaques)
+                            orangeHover: '#ea580c',
+                            light: '#f8fafc'
                         }
                     },
                     fontFamily: {
                         sans: ['"Plus Jakarta Sans"', 'sans-serif'],
                     },
-                    boxShadow: {
-                        'soft': '0 10px 40px -10px rgba(0,0,0,0.08)',
-                        'card': '0 4px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px -1px rgba(0, 0, 0, 0.02)'
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
                     }
                 }
             }
         }
     </script>
     <style>
-        .bg-grid-pattern {
-            background-size: 40px 40px;
-            background-image: radial-gradient(circle, #e5e7eb 1px, transparent 1px);
+        /* Esconder scrollbar mas permitir rolagem */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
         }
         
-        .placeholder-image {
-            background-color: #f8fafc;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #94a3b8;
-            font-weight: 500;
-            border: 1px dashed #cbd5e1;
-            transition: all 0.3s ease;
+        .glass-effect {
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
         }
 
         .animate-fade-in-up {
@@ -64,128 +63,269 @@
         }
     </style>
 </head>
-<body class="font-sans text-slate-600 antialiased bg-white selection:bg-vsp-primary selection:text-white">
+<body class="font-sans text-slate-300 antialiased bg-vsp-dark selection:bg-vsp-orange selection:text-white overflow-x-hidden">
 
     <!-- Navigation -->
-    <nav class="fixed w-full z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 transition-all duration-300" id="navbar">
+    <nav class="fixed w-full z-50 bg-vsp-dark/90 backdrop-blur-md border-b border-white/10 transition-all duration-300" id="navbar">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-24">
+            <div class="flex justify-between items-center h-20 md:h-24">
                 <div class="flex-shrink-0 flex items-center">
-                    <img src="https://i.ibb.co/gLXTmv8x/C-pia-de-C-pia-de-VSP-GEST-O-removebg-preview.png" alt="VSP Gestão" class="h-20 w-auto object-contain">
+                    <!-- Logo ajustada para fundo escuro -->
+                    <img src="https://i.ibb.co/gLXTmv8x/C-pia-de-C-pia-de-VSP-GEST-O-removebg-preview.png" alt="VSP Gestão" class="h-16 md:h-20 w-auto object-contain brightness-0 invert">
                 </div>
                 <div class="hidden md:flex space-x-8 items-center">
-                    <a href="#sobre" class="text-sm font-semibold text-slate-600 hover:text-vsp-primary transition tracking-wide">A VSP</a>
-                    <a href="#valores" class="text-sm font-semibold text-slate-600 hover:text-vsp-primary transition tracking-wide">VALORES</a>
-                    <a href="#servicos" class="text-sm font-semibold text-slate-600 hover:text-vsp-primary transition tracking-wide">SERVIÇOS</a>
-                    <a href="#contato" class="group relative px-6 py-3 font-bold text-white rounded-full overflow-hidden bg-vsp-primary shadow-lg transition-transform transform hover:-translate-y-0.5">
-                        <span class="relative z-10">Agendar Consultoria</span>
-                        <div class="absolute inset-0 h-full w-full scale-0 rounded-full transition-all duration-300 group-hover:scale-100 group-hover:bg-slate-800"></div>
+                    <a href="#solucoes" class="text-sm font-bold text-slate-300 hover:text-vsp-orange transition tracking-wide uppercase">Soluções</a>
+                    <a href="#sobre" class="text-sm font-bold text-slate-300 hover:text-vsp-orange transition tracking-wide uppercase">A VSP</a>
+                    <a href="#diferenciais" class="text-sm font-bold text-slate-300 hover:text-vsp-orange transition tracking-wide uppercase">Diferenciais</a>
+                    <a href="#cases" class="text-sm font-bold text-slate-300 hover:text-vsp-orange transition tracking-wide uppercase">Na Prática</a>
+                    <a href="#contato" class="px-6 py-2.5 font-bold text-white rounded-full bg-vsp-orange hover:bg-vsp-orangeHover shadow-[0_0_15px_rgba(249,115,22,0.5)] transition-all transform hover:-translate-y-0.5">
+                        Falar com Consultor
                     </a>
                 </div>
                 <div class="md:hidden flex items-center">
-                    <button id="mobile-menu-btn" class="text-slate-900 focus:outline-none"><i class="fas fa-bars text-2xl"></i></button>
+                    <button id="mobile-menu-btn" class="text-white focus:outline-none"><i class="fas fa-bars text-2xl"></i></button>
                 </div>
             </div>
         </div>
-        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 absolute w-full shadow-xl">
-            <div class="px-6 py-6 space-y-4">
-                <a href="#sobre" class="block text-lg font-medium text-slate-800">A VSP</a>
-                <a href="#valores" class="block text-lg font-medium text-slate-800">Valores</a>
-                <a href="#servicos" class="block text-lg font-medium text-slate-800">Serviços</a>
-                <a href="#contato" class="block w-full text-center bg-vsp-primary text-white py-3 rounded-lg font-bold">Falar com Consultor</a>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-vsp-card border-t border-white/10 absolute w-full shadow-2xl z-50">
+            <div class="px-6 py-6 space-y-4 flex flex-col">
+                <a href="#solucoes" class="text-lg font-medium text-white">Soluções</a>
+                <a href="#sobre" class="text-lg font-medium text-white">A VSP</a>
+                <a href="#diferenciais" class="text-lg font-medium text-white">Diferenciais</a>
+                <a href="#cases" class="text-lg font-medium text-white">Na Prática</a>
+                <a href="#contato" class="text-center bg-vsp-orange text-white py-3 rounded-lg font-bold">Falar com Consultor</a>
             </div>
         </div>
     </nav>
 
     <!-- Hero Section -->
-    <header class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden bg-white bg-grid-pattern">
-        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-[600px] h-[600px] rounded-full bg-gray-50 blur-3xl opacity-50 pointer-events-none"></div>
-        <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-[400px] h-[400px] rounded-full bg-blue-50 blur-3xl opacity-50 pointer-events-none"></div>
+    <header class="relative pt-32 pb-16 lg:pt-48 lg:pb-32 overflow-hidden">
+        <!-- Background Effects -->
+        <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-vsp-orange/20 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/2 pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-[400px] h-[400px] bg-blue-600/10 rounded-full blur-[100px] translate-y-1/2 -translate-x-1/2 pointer-events-none"></div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="grid lg:grid-cols-2 gap-16 items-center">
-                <div class="space-y-8 animate-fade-in-up">
-                    <div class="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-slate-50 border border-slate-200 shadow-sm">
-                        <span class="flex h-2 w-2 rounded-full bg-vsp-accent animate-pulse"></span>
-                        <span class="text-xs font-bold tracking-widest uppercase text-slate-600">Especialistas em Transformação Comercial</span>
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6 animate-fade-in-up text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-vsp-orange/10 border border-vsp-orange/20 mx-auto lg:mx-0">
+                        <span class="w-2 h-2 rounded-full bg-vsp-orange animate-pulse"></span>
+                        <span class="text-xs font-bold tracking-widest uppercase text-vsp-orange">Especialistas em Transformação Comercial</span>
                     </div>
                     
-                    <h1 class="text-5xl lg:text-7xl font-extrabold leading-[1.1] tracking-tight text-slate-900">
+                    <h1 class="text-4xl md:text-5xl lg:text-7xl font-extrabold leading-tight text-white">
                         Estratégia Clara.<br>
-                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-vsp-primary to-slate-600">Execução Forte.</span><br>
+                        Execução <span class="text-transparent bg-clip-text bg-gradient-to-r from-vsp-orange to-yellow-500">Estruturada.</span><br>
                         Resultados Reais.
                     </h1>
                     
-                    <p class="text-xl text-slate-500 max-w-lg leading-relaxed font-light">
-                        Transformamos a gestão comercial da sua empresa com profissionais de alta performance e uma metodologia proprietária de vendas.
+                    <p class="text-lg text-slate-400 max-w-lg mx-auto lg:mx-0 leading-relaxed">
+                        A VSP Gestão Soluções Comerciais é especializada em estruturação estratégica, execução comercial e gestão de times de vendas. Transformamos a gestão de empresas, desde startups até grandes corporações.
                     </p>
                     
-                    <div class="flex flex-col sm:flex-row gap-5 pt-4">
-                        <a href="#contato" class="inline-flex justify-center items-center px-8 py-4 text-base font-bold rounded-lg text-white bg-vsp-primary hover:bg-slate-800 transition shadow-soft hover:shadow-lg transform hover:-translate-y-1">
-                            Agendar Diagnóstico
-                            <i class="fas fa-arrow-right ml-3 text-xs"></i>
+                    <div class="flex flex-col sm:flex-row gap-4 pt-4 justify-center lg:justify-start">
+                        <a href="https://wa.me/556194260505" target="_blank" class="inline-flex justify-center items-center px-8 py-4 text-base font-bold rounded-lg text-white bg-vsp-orange hover:bg-vsp-orangeHover transition shadow-[0_0_20px_rgba(249,115,22,0.4)] transform hover:-translate-y-1">
+                            <i class="fab fa-whatsapp mr-2 text-xl"></i>
+                            Diagnóstico Gratuito
                         </a>
-                        <a href="#servicos" class="inline-flex justify-center items-center px-8 py-4 text-base font-bold rounded-lg text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 transition shadow-sm hover:shadow-md">
-                            Nossas Soluções
+                        <a href="#solucoes" class="inline-flex justify-center items-center px-8 py-4 text-base font-bold rounded-lg text-white border border-white/20 hover:bg-white/5 transition">
+                            Conhecer Soluções
                         </a>
                     </div>
                 </div>
 
+                <!-- Hero Image with Overlay Card -->
                 <div class="relative hidden lg:block">
-                    <div class="absolute inset-0 bg-gradient-to-tr from-vsp-primary/5 to-transparent rounded-[2rem] transform rotate-3"></div>
-                    <div class="w-full h-[550px] rounded-[2rem] shadow-2xl bg-white border-0 relative overflow-hidden group">
-                        <img src="https://i.ibb.co/dstt00Jg/C-pia-de-VSP-GEST-O.png" alt="VSP Gestão Comercial" class="w-full h-full object-cover transform hover:scale-105 transition duration-700">
-                        <div class="absolute inset-0 bg-vsp-primary/10 opacity-0 group-hover:opacity-100 transition duration-500"></div>
+                    <div class="absolute inset-0 bg-gradient-to-tr from-vsp-orange/20 to-transparent rounded-[2rem] transform rotate-3 blur-md"></div>
+                    <div class="w-full h-[550px] rounded-[2rem] border border-white/10 relative overflow-hidden group shadow-2xl">
+                        <img src="https://i.ibb.co/dstt00Jg/C-pia-de-VSP-GEST-O.png" alt="VSP Gestão Comercial" class="w-full h-full object-cover transform hover:scale-105 transition duration-700 opacity-90 hover:opacity-100">
+                        <!-- Dark Overlay gradient from bottom -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-vsp-dark via-transparent to-transparent"></div>
                     </div>
                     
-                    <div class="absolute -bottom-10 -left-10 bg-white p-8 rounded-2xl shadow-soft border border-slate-100 max-w-xs animate-bounce-slow">
-                        <div class="flex items-center gap-4 mb-2">
-                            <div class="h-10 w-10 bg-vsp-accent/10 rounded-full flex items-center justify-center text-vsp-accent">
-                                <i class="fas fa-trophy"></i>
-                            </div>
-                            <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Autoridade</span>
-                        </div>
-                        <p class="text-4xl font-extrabold text-vsp-primary mb-1">+25 Anos</p>
-                        <p class="text-sm text-slate-500 font-medium">De experiência prática em gestão comercial.</p>
+                    <!-- Floating Stat Card -->
+                    <div class="absolute -bottom-6 -left-6 glass-effect p-6 rounded-xl border-l-4 border-vsp-orange max-w-xs animate-bounce-slow">
+                        <p class="text-xs font-bold text-vsp-orange uppercase tracking-wider mb-1">Autoridade de Mercado</p>
+                        <p class="text-3xl font-extrabold text-white mb-1">+25 Anos</p>
+                        <p class="text-xs text-slate-300">Liderando estratégias comerciais em grandes multinacionais.</p>
                     </div>
                 </div>
             </div>
         </div>
     </header>
 
-    <!-- Sobre Vanessa Section -->
-    <section id="sobre" class="py-24 bg-white relative overflow-hidden">
+    <!-- SCROLL LATERAL: Produtos e Soluções Detalhadas -->
+    <section id="solucoes" class="py-20 bg-vsp-gray relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8 flex flex-col md:flex-row justify-between items-end gap-4">
+            <div>
+                <h2 class="text-3xl font-bold text-white mb-2">Nossas Soluções</h2>
+                <p class="text-slate-400 max-w-xl">Do diagnóstico estratégico à terceirização completa do time. Arraste para o lado para ver todos os produtos.</p>
+            </div>
+            <div class="text-vsp-orange animate-pulse hidden md:block">
+                <i class="fas fa-arrow-right"></i> Arraste
+            </div>
+        </div>
+
+        <!-- Scroll Container -->
+        <div class="flex overflow-x-auto gap-6 pb-12 px-4 sm:px-6 lg:px-8 snap-x mandatory no-scrollbar">
+            
+            <!-- Card 1: Marketing -->
+            <div class="min-w-[320px] md:min-w-[380px] bg-vsp-card rounded-2xl p-8 border border-white/5 hover:border-vsp-orange/50 transition duration-300 snap-center flex flex-col justify-between group">
+                <div>
+                    <div class="w-14 h-14 bg-purple-500/10 rounded-xl flex items-center justify-center text-purple-400 text-2xl mb-6">
+                        <i class="fas fa-bullhorn"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Marketing Estratégico</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                        O Marketing Estratégico garante que sua empresa seja clara sobre o que oferece, para quem oferece e por que é diferente. Isso elimina confusão interna e externa, acelerando a tomada de decisão e aumentando a confiança de clientes e equipes.
+                    </p>
+                    <ul class="text-sm text-slate-500 space-y-2 mt-4">
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-purple-400"></i> Clareza de oferta</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-purple-400"></i> Posicionamento de marca</li>
+                    </ul>
+                </div>
+                <div class="mt-6 pt-6 border-t border-white/5">
+                    <span class="text-purple-400 text-sm font-bold uppercase tracking-wider">Base da Estratégia</span>
+                </div>
+            </div>
+
+            <!-- Card 2: Consultoria -->
+            <div class="min-w-[320px] md:min-w-[380px] bg-vsp-card rounded-2xl p-8 border border-white/5 hover:border-vsp-orange/50 transition duration-300 snap-center flex flex-col justify-between group">
+                <div>
+                    <div class="w-14 h-14 bg-blue-500/10 rounded-xl flex items-center justify-center text-blue-400 text-2xl mb-6">
+                        <i class="fas fa-search-location"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Consultoria Executória em Vendas</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                        Transformamos a forma como sua empresa vende, criando processos previsíveis, replicáveis e escaláveis. Isso reduz a dependência de "super-vendedores" e permite que qualquer membro da equipe execute vendas com consistência.
+                    </p>
+                </div>
+                <div class="mt-6 pt-6 border-t border-white/5">
+                    <span class="text-blue-400 text-sm font-bold uppercase tracking-wider">Processos Escaláveis</span>
+                </div>
+            </div>
+
+             <!-- Card 3: Gestão Completa (Destaque) -->
+             <div class="min-w-[320px] md:min-w-[380px] bg-gradient-to-br from-vsp-card to-[#0c1220] rounded-2xl p-8 border border-vsp-orange/30 shadow-[0_0_20px_rgba(249,115,22,0.1)] snap-center flex flex-col justify-between relative overflow-hidden group">
+                <div class="absolute top-0 right-0 bg-vsp-orange text-white text-[10px] font-bold px-3 py-1 rounded-bl-lg uppercase">Premium</div>
+                <div>
+                    <div class="w-14 h-14 bg-vsp-orange rounded-xl flex items-center justify-center text-white text-2xl mb-6 shadow-lg">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Gestão Completa de Times</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                        Estruturação, treinamento, gestão e acompanhamento completo de equipes comerciais. Ideal para empresas que têm equipes desorganizadas, empresas em crescimento, ou empresas que querem profissionalizar sua operação comercial sem dor de cabeça.
+                    </p>
+                    <ul class="text-sm text-slate-400 space-y-2 mt-4">
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-vsp-orange"></i> Duração: 3 a 12 meses</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-vsp-orange"></i> Acompanhamento de KPIs</li>
+                    </ul>
+                </div>
+                <div class="mt-6 pt-6 border-t border-white/10">
+                    <a href="https://wa.me/556194260505" class="text-white font-bold text-sm flex items-center gap-2 hover:gap-4 transition-all">Solicitar Proposta <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <!-- Card 4: Gestor Comercial -->
+            <div class="min-w-[320px] md:min-w-[380px] bg-vsp-card rounded-2xl p-8 border border-white/5 hover:border-vsp-orange/50 transition duration-300 snap-center flex flex-col justify-between group">
+                <div>
+                    <div class="w-14 h-14 bg-vsp-gray rounded-xl flex items-center justify-center text-white text-2xl mb-6">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Gestor Comercial</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                        O Gestor Comercial é o responsável por transformar a estratégia em ação, liderando a equipe comercial e garantindo que metas sejam atingidas com qualidade e sustentabilidade.
+                    </p>
+                </div>
+                <div class="mt-6 pt-6 border-t border-white/5">
+                    <span class="text-slate-500 text-sm font-bold uppercase tracking-wider">Liderança Terceirizada</span>
+                </div>
+            </div>
+
+            <!-- Card 5: SDR -->
+            <div class="min-w-[320px] md:min-w-[380px] bg-vsp-card rounded-2xl p-8 border border-white/5 hover:border-vsp-orange/50 transition duration-300 snap-center flex flex-col justify-between group">
+                <div>
+                    <div class="w-14 h-14 bg-vsp-gray rounded-xl flex items-center justify-center text-white text-2xl mb-6">
+                        <i class="fas fa-filter"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">SDR (Pré-vendas)</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                        O SDR é essencial para empresas que precisam de geração de demanda consistente. Ele cria o pipeline que alimenta os vendedores, garantindo que sempre haja oportunidades em desenvolvimento.
+                    </p>
+                </div>
+                <div class="mt-6 pt-6 border-t border-white/5">
+                    <span class="text-slate-500 text-sm font-bold uppercase tracking-wider">Geração de Demanda</span>
+                </div>
+            </div>
+
+            <!-- Card 6: Vendedor / Closer -->
+            <div class="min-w-[320px] md:min-w-[380px] bg-vsp-card rounded-2xl p-8 border border-white/5 hover:border-vsp-orange/50 transition duration-300 snap-center flex flex-col justify-between group">
+                <div>
+                    <div class="w-14 h-14 bg-vsp-gray rounded-xl flex items-center justify-center text-white text-2xl mb-6">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Vendedor / Closer</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                        O Vendedor/Closer é responsável por converter oportunidades em receita. Ele executa a estratégia de vendas, negocia termos e condições, e constrói relacionamentos duradouros com clientes.
+                    </p>
+                </div>
+                <div class="mt-6 pt-6 border-t border-white/5">
+                    <span class="text-slate-500 text-sm font-bold uppercase tracking-wider">Fechamento</span>
+                </div>
+            </div>
+
+            <!-- Card 7: Vendedor Presencial -->
+            <div class="min-w-[320px] md:min-w-[380px] bg-vsp-card rounded-2xl p-8 border border-white/5 hover:border-vsp-orange/50 transition duration-300 snap-center flex flex-col justify-between group">
+                <div>
+                    <div class="w-14 h-14 bg-vsp-gray rounded-xl flex items-center justify-center text-white text-2xl mb-6">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Vendedor Presencial</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                        Os Vendedores Presenciais são especializados em capturar oportunidades em ambientes corporativos e eventos, onde a presença física e a capacidade de negociação imediata são críticas.
+                    </p>
+                </div>
+                <div class="mt-6 pt-6 border-t border-white/5">
+                    <span class="text-slate-500 text-sm font-bold uppercase tracking-wider">Eventos & Feiras</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Sobre Vanessa (Texto Completo Restaurado) -->
+    <section id="sobre" class="py-24 bg-vsp-dark relative overflow-hidden">
+        <div class="absolute right-0 top-1/4 w-1/2 h-1/2 bg-gradient-to-b from-vsp-orange/5 to-transparent blur-3xl pointer-events-none"></div>
+
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid lg:grid-cols-12 gap-12 items-center">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
                 
                 <!-- Foto -->
-                <div class="lg:col-span-5 relative order-2 lg:order-1">
-                    <div class="relative rounded-2xl overflow-hidden shadow-2xl aspect-[3/4] group">
-                        <img src="https://i.ibb.co/PzCGy4Q0/foto-falando-no-mic-dnv.jpg" alt="Vanessa Prudencio Palestrando" class="w-full h-full object-cover transform transition duration-700 group-hover:scale-105">
-                        <div class="absolute inset-0 bg-gradient-to-t from-vsp-primary/90 via-vsp-primary/20 to-transparent opacity-90"></div>
-                        <div class="absolute bottom-0 left-0 w-full p-8 text-white z-10">
-                            <p class="font-serif italic text-xl mb-2">"Se Vender é Poder"</p>
-                            <p class="text-xs font-bold uppercase tracking-widest opacity-80">Metodologia Exclusiva</p>
+                <div class="relative group">
+                    <div class="absolute inset-0 bg-vsp-orange rounded-2xl transform rotate-2 group-hover:rotate-1 transition duration-500"></div>
+                    <div class="relative rounded-2xl overflow-hidden shadow-2xl grayscale group-hover:grayscale-0 transition duration-500">
+                        <img src="https://i.ibb.co/PzCGy4Q0/foto-falando-no-mic-dnv.jpg" alt="Vanessa Prudencio" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-vsp-dark via-transparent to-transparent opacity-90"></div>
+                        <div class="absolute bottom-6 left-6">
+                            <p class="text-2xl font-serif italic text-white">"Se Vender é Poder"</p>
+                            <p class="text-vsp-orange text-sm font-bold uppercase tracking-widest mt-1">Founder & CEO</p>
                         </div>
                     </div>
-                    <div class="absolute -z-10 top-10 -left-10 w-full h-full border-2 border-vsp-accent/30 rounded-2xl"></div>
                 </div>
 
                 <!-- Texto Completo -->
-                <div class="lg:col-span-7 order-1 lg:order-2 pl-0 lg:pl-10">
-                    <div class="inline-block px-3 py-1 bg-vsp-primary/5 rounded text-vsp-primary text-xs font-bold uppercase tracking-wider mb-6">
-                        Founder & CEO
-                    </div>
-                    <h2 class="text-4xl md:text-5xl font-bold text-slate-900 mb-8 tracking-tight">
-                        Vanessa Prudencio
+                <div>
+                    <h2 class="text-4xl lg:text-5xl font-extrabold text-white mb-8">
+                        Vanessa Prudencio:<br>
+                        <span class="text-vsp-orange">Estrategista de Negócios</span>
                     </h2>
-                    
-                    <div class="prose prose-lg text-slate-500 mb-8 space-y-4">
+
+                    <div class="space-y-6 text-slate-300 font-light leading-relaxed">
                         <p>
                             Vanessa é uma estrategista de negócios, comunicação e crescimento com <strong>mais de duas décadas e meia de experiência prática em vendas</strong>, incluindo uma trajetória de sucesso em multinacionais. Sua sólida formação em Gestão Comercial e Gestão de Negócios, aliada a comprovadas habilidades em liderança e desenvolvimento de equipes, a consagra como uma das maiores referências na estruturação comercial no Brasil.
                         </p>
                         <p>
-                            Sua expertise incomparável abrange desde a concepção e estruturação de novos negócios até o revitalizante reposicionamento estratégico de organizações já consolidadas.
+                            Sua expertise incomparável abrange desde a concepção e estruturação de novos negócios até o revitalizante <strong>reposicionamento estratégico</strong> de organizações já consolidadas.
                         </p>
                         <p>
                             Vanessa se especializa em forjar um posicionamento estratégico robusto, harmonizar narrativas comerciais persuasivas, otimizar funis de vendas, organizar processos-chave e catalisar transformações que integram <strong>clareza, organização impecável, desempenho de vendas superior e comunicação altamente eficaz.</strong>
@@ -193,243 +333,124 @@
                     </div>
 
                     <!-- Missão Box -->
-                    <div class="bg-vsp-gray p-6 rounded-xl border-l-4 border-vsp-accent">
-                        <h4 class="font-bold text-slate-900 mb-2">Nossa Missão</h4>
-                        <p class="italic text-slate-600">"Transformar negócios e pessoas através de estratégia clara, execução estruturada e comunicação autêntica, posicionando empresas e líderes para alcançar seu máximo potencial no mercado."</p>
+                    <div class="mt-8 bg-vsp-card p-6 rounded-lg border-l-4 border-vsp-orange">
+                        <h4 class="font-bold text-white text-lg mb-2">Nossa Missão</h4>
+                        <p class="text-sm text-slate-400 italic">"Transformar negócios e pessoas através de estratégia clara, execução estruturada e comunicação autêntica, posicionando empresas e líderes para alcançar seu máximo potencial no mercado."</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Valores Section (Novo) -->
-    <section id="valores" class="py-20 bg-slate-50">
+    <!-- Valores Detalhados -->
+    <section class="py-20 bg-vsp-gray">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <span class="text-vsp-accent font-bold uppercase tracking-wider text-sm">DNA VSP</span>
-                <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mt-2">Nossos Valores</h2>
-            </div>
+            <h3 class="text-center text-sm font-bold text-vsp-orange uppercase tracking-[0.2em] mb-3">DNA VSP</h3>
+            <h2 class="text-center text-3xl font-bold text-white mb-12">Nossos Valores</h2>
             
-            <div class="grid md:grid-cols-3 lg:grid-cols-5 gap-6">
-                <!-- Valor 1 -->
-                <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition border border-gray-100 group">
-                    <div class="h-10 w-10 bg-blue-50 text-vsp-primary rounded-lg flex items-center justify-center font-bold text-lg mb-4 group-hover:bg-vsp-primary group-hover:text-white transition">C</div>
-                    <h3 class="font-bold text-lg text-slate-900 mb-2">Clareza</h3>
-                    <p class="text-sm text-slate-500">Comunicação direta, sem rodeios, garantindo que todos entendam objetivos, estratégias e expectativas.</p>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-vsp-dark p-8 rounded-xl hover:bg-vsp-card transition group border border-white/5">
+                    <div class="text-vsp-orange font-bold text-2xl mb-4 group-hover:translate-x-2 transition">Clareza</div>
+                    <p class="text-slate-400 text-sm leading-relaxed">Comunicação direta, sem rodeios, garantindo que todos entendam objetivos, estratégias e expectativas.</p>
                 </div>
-                <!-- Valor 2 -->
-                <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition border border-gray-100 group">
-                    <div class="h-10 w-10 bg-blue-50 text-vsp-primary rounded-lg flex items-center justify-center font-bold text-lg mb-4 group-hover:bg-vsp-primary group-hover:text-white transition">M</div>
-                    <h3 class="font-bold text-lg text-slate-900 mb-2">Método</h3>
-                    <p class="text-sm text-slate-500">Abordagem estruturada e sistemática em cada projeto, com processos bem definidos e mensuráveis.</p>
+                <div class="bg-vsp-dark p-8 rounded-xl hover:bg-vsp-card transition group border border-white/5">
+                    <div class="text-vsp-orange font-bold text-2xl mb-4 group-hover:translate-x-2 transition">Método</div>
+                    <p class="text-slate-400 text-sm leading-relaxed">Abordagem estruturada e sistemática em cada projeto, com processos bem definidos e mensuráveis.</p>
                 </div>
-                <!-- Valor 3 -->
-                <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition border border-gray-100 group">
-                    <div class="h-10 w-10 bg-blue-50 text-vsp-primary rounded-lg flex items-center justify-center font-bold text-lg mb-4 group-hover:bg-vsp-primary group-hover:text-white transition">P</div>
-                    <h3 class="font-bold text-lg text-slate-900 mb-2">Profundidade</h3>
-                    <p class="text-sm text-slate-500">Análise aprofundada dos desafios, não apenas soluções superficiais, mas transformações sustentáveis.</p>
+                <div class="bg-vsp-dark p-8 rounded-xl hover:bg-vsp-card transition group border border-white/5">
+                    <div class="text-vsp-orange font-bold text-2xl mb-4 group-hover:translate-x-2 transition">Profundidade</div>
+                    <p class="text-slate-400 text-sm leading-relaxed">Análise aprofundada dos desafios, não apenas soluções superficiais, mas transformações sustentáveis.</p>
                 </div>
-                <!-- Valor 4 -->
-                <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition border border-gray-100 group">
-                    <div class="h-10 w-10 bg-blue-50 text-vsp-primary rounded-lg flex items-center justify-center font-bold text-lg mb-4 group-hover:bg-vsp-primary group-hover:text-white transition">S</div>
-                    <h3 class="font-bold text-lg text-slate-900 mb-2">Sensibilidade</h3>
-                    <p class="text-sm text-slate-500">Compreensão das nuances de cada negócio, mercado e equipe, adaptando soluções à realidade.</p>
+                <div class="bg-vsp-dark p-8 rounded-xl hover:bg-vsp-card transition group border border-white/5">
+                    <div class="text-vsp-orange font-bold text-2xl mb-4 group-hover:translate-x-2 transition">Sensibilidade</div>
+                    <p class="text-slate-400 text-sm leading-relaxed">Compreensão das nuances de cada negócio, mercado e equipe, adaptando soluções à realidade específica de cada cliente.</p>
                 </div>
-                <!-- Valor 5 -->
-                <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition border border-gray-100 group">
-                    <div class="h-10 w-10 bg-blue-50 text-vsp-primary rounded-lg flex items-center justify-center font-bold text-lg mb-4 group-hover:bg-vsp-primary group-hover:text-white transition">A</div>
-                    <h3 class="font-bold text-lg text-slate-900 mb-2">Autenticidade</h3>
-                    <p class="text-sm text-slate-500">Comunicação e estratégias baseadas na verdade do negócio, não em promessas vazias.</p>
+                <div class="bg-vsp-dark p-8 rounded-xl hover:bg-vsp-card transition group border border-white/5">
+                    <div class="text-vsp-orange font-bold text-2xl mb-4 group-hover:translate-x-2 transition">Autenticidade</div>
+                    <p class="text-slate-400 text-sm leading-relaxed">Comunicação e estratégias baseadas na verdade do negócio, não em promessas vazias.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Os 3 Pilares -->
-    <section class="py-20 bg-white">
+    <!-- ROI & Diferenciais (Seção Nova Restaurada) -->
+    <section id="diferenciais" class="py-20 bg-vsp-dark relative">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid md:grid-cols-3 gap-8 text-center">
-                <div class="p-8">
-                    <div class="w-16 h-16 mx-auto bg-slate-50 rounded-full flex items-center justify-center text-vsp-primary text-2xl mb-4"><i class="fas fa-chess-knight"></i></div>
-                    <h3 class="text-xl font-bold mb-3">Estratégia</h3>
-                    <p class="text-slate-500 text-sm">A pedra angular de todo sucesso. Sem uma estratégia cristalina, qualquer execução se dilui em esforço sem direção.</p>
-                </div>
-                <div class="p-8 border-x border-gray-100">
-                    <div class="w-16 h-16 mx-auto bg-slate-50 rounded-full flex items-center justify-center text-vsp-accent text-2xl mb-4"><i class="fas fa-bolt"></i></div>
-                    <h3 class="text-xl font-bold mb-3">Execução</h3>
-                    <p class="text-slate-500 text-sm">O motor que transforma planos em conquistas tangíveis, impulsionado por equipes e profissionais de alta performance.</p>
-                </div>
-                <div class="p-8">
-                    <div class="w-16 h-16 mx-auto bg-slate-50 rounded-full flex items-center justify-center text-slate-800 text-2xl mb-4"><i class="fas fa-chart-pie"></i></div>
-                    <h3 class="text-xl font-bold mb-3">Gestão</h3>
-                    <p class="text-slate-500 text-sm">O elo vital que orquestra a perfeita harmonia entre estratégia e execução, assegurando a perenidade dos resultados.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Photo Gallery (New) -->
-    <section class="py-16 bg-vsp-primary text-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="text-3xl font-bold mb-8 text-center">VSP em Ação</h2>
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-                <!-- Foto 1 -->
-                <div class="h-64 rounded-lg overflow-hidden border border-slate-700 hover:border-vsp-accent transition relative group">
-                    <img src="https://i.ibb.co/B2f7wBBP/Foto-120.jpg" alt="VSP Evento 1" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700">
-                    <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition"></div>
-                </div>
-                <!-- Foto 2 -->
-                <div class="h-64 rounded-lg overflow-hidden border border-slate-700 hover:border-vsp-accent transition relative group">
-                    <img src="https://i.ibb.co/cKhV8P8S/IMG-7183.jpg" alt="VSP Evento 2" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700">
-                    <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition"></div>
-                </div>
-                <!-- Foto 3 -->
-                <div class="h-64 rounded-lg overflow-hidden border border-slate-700 hover:border-vsp-accent transition relative group">
-                    <img src="https://i.ibb.co/dJX7dPHX/Innova-Summitdia1-455.jpg" alt="VSP Palestra Innova Summit" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700">
-                    <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition"></div>
-                </div>
-                <!-- Foto 4 -->
-                <div class="h-64 rounded-lg overflow-hidden border border-slate-700 hover:border-vsp-accent transition relative group">
-                    <img src="https://i.ibb.co/1GwqtGhn/falando-com-mulher.jpg" alt="VSP Networking" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700">
-                    <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition"></div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Services (Complete Breakdown) -->
-    <section id="servicos" class="py-24 bg-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl font-bold text-slate-900">Nossas Soluções</h2>
-                <p class="text-slate-500 mt-4 max-w-2xl mx-auto">Soluções completas para transformação comercial, desde a consultoria pontual até a terceirização completa de times.</p>
-            </div>
-
-            <!-- Bloco 1: Estratégia e Consultoria -->
-            <div class="mb-16">
-                <h3 class="text-2xl font-bold text-vsp-primary mb-8 border-l-4 border-vsp-accent pl-4">Estratégia & Consultoria</h3>
-                <div class="grid md:grid-cols-2 gap-8">
-                    <div class="p-8 rounded-2xl bg-slate-50 border border-slate-100 hover:shadow-lg transition">
-                        <h4 class="text-xl font-bold text-slate-900 mb-2">Marketing Estratégico</h4>
-                        <p class="text-slate-600 text-sm mb-4">Garante que sua empresa seja clara sobre o que oferece, para quem oferece e por que é diferente. Elimina confusão interna e externa, acelerando a tomada de decisão.</p>
-                    </div>
-                    <div class="p-8 rounded-2xl bg-slate-50 border border-slate-100 hover:shadow-lg transition">
-                        <h4 class="text-xl font-bold text-slate-900 mb-2">Consultoria Executória em Vendas</h4>
-                        <p class="text-slate-600 text-sm mb-4">Transforma a forma como sua empresa vende, criando processos previsíveis, replicáveis e escaláveis. Reduz a dependência de "super-vendedores".</p>
-                    </div>
-                    <div class="p-8 rounded-2xl bg-slate-50 border border-slate-100 hover:shadow-lg transition md:col-span-2">
-                        <h4 class="text-xl font-bold text-slate-900 mb-2">Gestão de Times Comerciais</h4>
-                        <p class="text-slate-600 text-sm mb-4">Garante que sua equipe esteja alinhada, motivada e estruturada para executar a estratégia. Sem isso, a melhor estratégia não sai do papel.</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Bloco 2: Terceirização (Profissionais) -->
-            <div class="mb-16">
-                <h3 class="text-2xl font-bold text-vsp-primary mb-8 border-l-4 border-vsp-accent pl-4">Terceirização & Execução</h3>
-                <div class="grid md:grid-cols-4 gap-6">
-                    <div class="bg-white p-6 rounded-xl border border-gray-200 hover:border-vsp-primary transition group">
-                        <div class="w-10 h-10 bg-gray-100 rounded-lg mb-4 flex items-center justify-center text-vsp-primary group-hover:bg-vsp-primary group-hover:text-white transition"><i class="fas fa-user-tie"></i></div>
-                        <h4 class="font-bold text-lg mb-2">Gestor Comercial</h4>
-                        <p class="text-xs text-slate-500">Liderança para transformar estratégia em ação e garantir metas.</p>
-                    </div>
-                    <div class="bg-white p-6 rounded-xl border border-gray-200 hover:border-vsp-primary transition group">
-                        <div class="w-10 h-10 bg-gray-100 rounded-lg mb-4 flex items-center justify-center text-vsp-primary group-hover:bg-vsp-primary group-hover:text-white transition"><i class="fas fa-filter"></i></div>
-                        <h4 class="font-bold text-lg mb-2">SDR</h4>
-                        <p class="text-xs text-slate-500">Geração de demanda consistente e qualificação de pipeline.</p>
-                    </div>
-                    <div class="bg-white p-6 rounded-xl border border-gray-200 hover:border-vsp-primary transition group">
-                        <div class="w-10 h-10 bg-gray-100 rounded-lg mb-4 flex items-center justify-center text-vsp-primary group-hover:bg-vsp-primary group-hover:text-white transition"><i class="fas fa-handshake"></i></div>
-                        <h4 class="font-bold text-lg mb-2">Vendedor / Closer</h4>
-                        <p class="text-xs text-slate-500">Especialista em fechamento e construção de relacionamentos.</p>
-                    </div>
-                    <div class="bg-white p-6 rounded-xl border border-gray-200 hover:border-vsp-primary transition group">
-                        <div class="w-10 h-10 bg-gray-100 rounded-lg mb-4 flex items-center justify-center text-vsp-primary group-hover:bg-vsp-primary group-hover:text-white transition"><i class="fas fa-building"></i></div>
-                        <h4 class="font-bold text-lg mb-2">Vendedor Presencial</h4>
-                        <p class="text-xs text-slate-500">Captura oportunidades em ambientes corporativos e eventos.</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Destaque: Gestão Completa -->
-            <div class="rounded-3xl bg-slate-900 text-white p-8 md:p-12 relative overflow-hidden shadow-2xl">
-                <div class="relative z-10 grid md:grid-cols-3 gap-8 items-center">
-                    <div class="md:col-span-2">
-                        <div class="inline-block px-3 py-1 bg-vsp-accent/20 rounded-full text-xs font-bold uppercase tracking-wider mb-4 text-vsp-accent border border-vsp-accent/50">
-                            Solução Premium
-                        </div>
-                        <h3 class="text-3xl font-bold mb-4">Gestão Completa de Times Comerciais</h3>
-                        <p class="text-slate-300 mb-6">Estruturação, treinamento, gestão e acompanhamento completo de equipes comerciais. Ideal para empresas que querem profissionalizar sua operação comercial sem dor de cabeça.</p>
-                        <ul class="grid grid-cols-2 gap-4 text-sm text-slate-400 mb-6">
-                            <li class="flex items-center gap-2"><i class="fas fa-clock text-vsp-accent"></i> Duração: 3 a 12 meses</li>
-                            <li class="flex items-center gap-2"><i class="fas fa-chart-line text-vsp-accent"></i> Foco em alta performance</li>
-                        </ul>
-                    </div>
-                    <div class="text-center">
-                        <a href="#contato" class="inline-block w-full bg-vsp-accent hover:bg-yellow-600 text-white font-bold py-4 px-8 rounded-lg transition shadow-lg transform hover:-translate-y-1">
-                            Solicitar Proposta
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ROI Section -->
-    <section class="py-20 bg-slate-50 border-t border-gray-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid lg:grid-cols-2 gap-16 items-center">
+            <div class="grid lg:grid-cols-2 gap-16 items-start">
+                
+                <!-- Diferenciais -->
                 <div>
-                    <h3 class="text-3xl font-bold text-slate-900 mb-6">Resultados que Sustentam Crescimento</h3>
-                    <p class="text-lg text-slate-500 mb-8">
-                        Além do aumento de receita, trabalhamos na redução de custos e aumento de eficiência.
-                    </p>
-                    
+                    <h3 class="text-3xl font-bold text-white mb-8">Por que escolher a VSP?</h3>
                     <div class="space-y-6">
-                        <div class="bg-white p-4 rounded-lg shadow-sm border-l-4 border-green-500">
-                            <h4 class="font-bold text-slate-900">Redução de Custos</h4>
-                            <p class="text-sm text-slate-500">20-40% de redução no Custo de Aquisição de Clientes (CAC).</p>
+                        <div class="flex gap-4">
+                            <div class="flex-shrink-0 w-12 h-12 bg-vsp-card rounded-lg flex items-center justify-center text-vsp-orange"><i class="fas fa-history"></i></div>
+                            <div>
+                                <h4 class="text-white font-bold text-lg">Experiência Comprovada</h4>
+                                <p class="text-slate-400 text-sm mt-1">Com mais de 25 anos de prática em vendas, Vanessa traz experiência real de mercado, não apenas teoria.</p>
+                            </div>
                         </div>
-                        <div class="bg-white p-4 rounded-lg shadow-sm border-l-4 border-blue-500">
-                            <h4 class="font-bold text-slate-900">Eficiência</h4>
-                            <p class="text-sm text-slate-500">50-100% de aumento em produtividade comercial.</p>
+                        <div class="flex gap-4">
+                            <div class="flex-shrink-0 w-12 h-12 bg-vsp-card rounded-lg flex items-center justify-center text-vsp-orange"><i class="fas fa-layer-group"></i></div>
+                            <div>
+                                <h4 class="text-white font-bold text-lg">Abordagem Integrada</h4>
+                                <p class="text-slate-400 text-sm mt-1">A VSP não oferece apenas consultoria. Oferece uma abordagem que combina estratégia, execução e gestão.</p>
+                            </div>
                         </div>
-                        <div class="bg-white p-4 rounded-lg shadow-sm border-l-4 border-vsp-accent">
-                            <h4 class="font-bold text-slate-900">Retenção</h4>
-                            <p class="text-sm text-slate-500">Redução significativa de turnover e custos de recrutamento.</p>
+                        <div class="flex gap-4">
+                            <div class="flex-shrink-0 w-12 h-12 bg-vsp-card rounded-lg flex items-center justify-center text-vsp-orange"><i class="fas fa-tree"></i></div>
+                            <div>
+                                <h4 class="text-white font-bold text-lg">Foco em Sustentabilidade</h4>
+                                <p class="text-slate-400 text-sm mt-1">Não buscamos apenas resultados rápidos. Buscamos transformação estrutural que gera crescimento sustentável.</p>
+                            </div>
                         </div>
                     </div>
                 </div>
 
-                <div class="bg-white rounded-2xl p-8 shadow-xl border border-gray-100">
-                    <h4 class="text-vsp-primary font-bold uppercase tracking-widest text-sm mb-8 text-center">Projeção de ROI</h4>
+                <!-- ROI Card -->
+                <div class="bg-vsp-card p-8 rounded-2xl border border-white/5 shadow-2xl">
+                    <h4 class="text-vsp-orange font-bold uppercase tracking-widest text-sm mb-6 text-center">ROI Típico da VSP</h4>
                     <div class="space-y-8">
                         <div>
                             <div class="flex justify-between mb-2 text-sm">
-                                <span class="font-bold text-slate-700">Curto Prazo (3-6 m)</span>
-                                <span class="text-green-600 font-bold">+20-40% Receita</span>
+                                <span class="font-bold text-slate-300">Curto Prazo (3-6 meses)</span>
+                                <span class="text-green-500 font-bold">+20-40% Receita</span>
                             </div>
-                            <div class="w-full bg-gray-100 rounded-full h-3">
-                                <div class="bg-green-500 h-3 rounded-full" style="width: 35%"></div>
-                            </div>
-                        </div>
-                        <div>
-                            <div class="flex justify-between mb-2 text-sm">
-                                <span class="font-bold text-slate-700">Médio Prazo (6-12 m)</span>
-                                <span class="text-green-600 font-bold">+40-80% Receita</span>
-                            </div>
-                            <div class="w-full bg-gray-100 rounded-full h-3">
-                                <div class="bg-green-500 h-3 rounded-full" style="width: 65%"></div>
+                            <div class="w-full bg-vsp-dark rounded-full h-3">
+                                <div class="bg-green-600 h-3 rounded-full" style="width: 35%"></div>
                             </div>
                         </div>
                         <div>
                             <div class="flex justify-between mb-2 text-sm">
-                                <span class="font-bold text-slate-700">Longo Prazo (12+ m)</span>
-                                <span class="text-vsp-accent font-bold">+80-150% Receita</span>
+                                <span class="font-bold text-slate-300">Médio Prazo (6-12 meses)</span>
+                                <span class="text-green-500 font-bold">+40-80% Receita</span>
                             </div>
-                            <div class="w-full bg-gray-100 rounded-full h-3">
-                                <div class="bg-vsp-accent h-3 rounded-full" style="width: 90%"></div>
+                            <div class="w-full bg-vsp-dark rounded-full h-3">
+                                <div class="bg-green-600 h-3 rounded-full" style="width: 65%"></div>
                             </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2 text-sm">
+                                <span class="font-bold text-slate-300">Longo Prazo (12+ meses)</span>
+                                <span class="text-vsp-orange font-bold">+80-150% Receita</span>
+                            </div>
+                            <div class="w-full bg-vsp-dark rounded-full h-3">
+                                <div class="bg-vsp-orange h-3 rounded-full" style="width: 90%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8 pt-8 border-t border-white/5 grid grid-cols-3 gap-4 text-center">
+                        <div>
+                            <span class="block text-green-500 font-bold text-lg">-20%</span>
+                            <span class="text-[10px] text-slate-500 uppercase">CAC</span>
+                        </div>
+                        <div>
+                            <span class="block text-blue-500 font-bold text-lg">+100%</span>
+                            <span class="text-[10px] text-slate-500 uppercase">Eficiência</span>
+                        </div>
+                        <div>
+                            <span class="block text-vsp-orange font-bold text-lg">Zero</span>
+                            <span class="text-[10px] text-slate-500 uppercase">Amadorismo</span>
                         </div>
                     </div>
                 </div>
@@ -437,62 +458,79 @@
         </div>
     </section>
 
-    <!-- Contact Form -->
-    <section id="contato" class="py-24 bg-white">
-        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-12">
-                <span class="text-vsp-accent font-bold uppercase tracking-wider text-sm">Próximos Passos</span>
-                <h2 class="text-4xl font-bold text-slate-900 mb-4 mt-2">Vamos conversar?</h2>
-                <p class="text-slate-500 mb-10 text-lg">Agende sua consultoria estratégica gratuita. Faremos o mapeamento do potencial de crescimento do seu negócio diretamente pelo WhatsApp.</p>
-                
-                <a href="https://wa.me/556194260505" target="_blank" class="inline-flex items-center gap-4 bg-[#25D366] hover:bg-[#128C7E] text-white font-bold py-6 px-10 rounded-full text-xl shadow-xl transform hover:-translate-y-1 transition-all duration-300 group">
-                    <i class="fab fa-whatsapp text-4xl group-hover:scale-110 transition-transform"></i>
-                    <span>Falar direto com Vanessa</span>
-                </a>
-                
-                <p class="mt-6 text-slate-400 text-sm">Clique no botão acima para iniciar a conversa imediatamente.</p>
+    <!-- Galeria Visual (Na Prática) -->
+    <section id="cases" class="py-20 bg-vsp-dark border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-8 gap-4">
+                <div>
+                    <h2 class="text-3xl font-bold text-white">VSP em Ação</h2>
+                    <p class="text-slate-400 mt-2">Bastidores de quem vive vendas todos os dias.</p>
+                </div>
+                <a href="https://wa.me/556194260505" class="text-vsp-orange font-bold hover:text-white transition">Agendar Reunião <i class="fas fa-chevron-right ml-1"></i></a>
             </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="h-64 rounded-xl overflow-hidden relative group border border-white/10">
+                    <img src="https://i.ibb.co/B2f7wBBP/Foto-120.jpg" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700 opacity-70 group-hover:opacity-100" alt="Evento">
+                </div>
+                <div class="h-64 rounded-xl overflow-hidden relative group border border-white/10">
+                    <img src="https://i.ibb.co/cKhV8P8S/IMG-7183.jpg" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700 opacity-70 group-hover:opacity-100" alt="Equipe">
+                </div>
+                <div class="h-64 rounded-xl overflow-hidden relative group border border-white/10">
+                    <img src="https://i.ibb.co/dJX7dPHX/Innova-Summitdia1-455.jpg" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700 opacity-70 group-hover:opacity-100" alt="Palestra">
+                </div>
+                <div class="h-64 rounded-xl overflow-hidden relative group border border-white/10">
+                    <img src="https://i.ibb.co/1GwqtGhn/falando-com-mulher.jpg" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700 opacity-70 group-hover:opacity-100" alt="Networking">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Final -->
+    <section id="contato" class="py-24 relative overflow-hidden bg-vsp-gray">
+        <!-- Circle Decoration -->
+        <div class="absolute -left-20 top-0 w-64 h-64 bg-vsp-orange/10 rounded-full blur-3xl"></div>
+        <div class="absolute -right-20 bottom-0 w-64 h-64 bg-blue-600/10 rounded-full blur-3xl"></div>
+
+        <div class="max-w-4xl mx-auto px-4 text-center relative z-10">
+            <h2 class="text-4xl md:text-5xl font-extrabold text-white mb-6">
+                Sua empresa tem <br>Potencial de <span class="text-vsp-orange">Crescer Mais?</span>
+            </h2>
+            <p class="text-xl text-slate-300 mb-10 max-w-2xl mx-auto">
+                Pare de perder dinheiro com processos falhos. Vamos fazer um diagnóstico rápido do seu comercial agora mesmo.
+            </p>
+
+            <a href="https://wa.me/556194260505" target="_blank" class="inline-flex items-center gap-4 bg-[#25D366] hover:bg-[#128C7E] text-white font-bold py-6 px-10 rounded-full text-xl shadow-[0_0_30px_rgba(37,211,102,0.4)] transform hover:-translate-y-2 transition-all duration-300 group">
+                <i class="fab fa-whatsapp text-4xl group-hover:animate-bounce"></i>
+                <div class="text-left">
+                    <span class="block text-xs uppercase opacity-90 tracking-wider">Falar com Especialista</span>
+                    <span class="block leading-none">Chamar no WhatsApp</span>
+                </div>
+            </a>
+            
+            <p class="mt-8 text-sm text-slate-500">
+                <i class="fas fa-lock mr-2"></i> Atendimento direto com a equipe de Vanessa Prudencio.
+            </p>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer class="bg-vsp-primary text-slate-400 py-16">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid md:grid-cols-4 gap-12 mb-12">
-                <div class="col-span-1 md:col-span-2">
-                    <img src="https://i.ibb.co/gLXTmv8x/C-pia-de-C-pia-de-VSP-GEST-O-removebg-preview.png" alt="VSP Gestão" class="h-12 w-auto mb-6 brightness-0 invert opacity-80">
-                    <p class="text-sm leading-relaxed max-w-sm text-slate-300">
-                        Transformamos a gestão comercial através de estratégia, execução e resultados sustentáveis. VSP: O seu parceiro estratégico para o crescimento.
-                    </p>
-                </div>
-                <div>
-                    <h5 class="text-white font-bold mb-6 tracking-wide text-sm uppercase">Links</h5>
-                    <ul class="space-y-3 text-sm">
-                        <li><a href="#sobre" class="hover:text-white transition">Sobre Vanessa</a></li>
-                        <li><a href="#valores" class="hover:text-white transition">Nossos Valores</a></li>
-                        <li><a href="#servicos" class="hover:text-white transition">Serviços</a></li>
-                        <li><a href="#contato" class="hover:text-white transition">Contato</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h5 class="text-white font-bold mb-6 tracking-wide text-sm uppercase">Contato</h5>
-                    <ul class="space-y-3 text-sm">
-                        <li class="flex items-center gap-3"><i class="fas fa-envelope text-vsp-accent"></i> contato@vspgestao.com.br</li>
-                        <li class="flex items-center gap-3"><i class="fas fa-map-marker-alt text-vsp-accent"></i> Atendimento Nacional</li>
-                        <li class="flex gap-4 mt-4">
-                            <a href="#" class="text-white hover:text-vsp-accent text-xl transition"><i class="fab fa-linkedin"></i></a>
-                            <a href="#" class="text-white hover:text-vsp-accent text-xl transition"><i class="fab fa-instagram"></i></a>
-                        </li>
-                    </ul>
-                </div>
+    <footer class="bg-vsp-dark pt-16 pb-8 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="flex items-center gap-3">
+                <img src="https://i.ibb.co/gLXTmv8x/C-pia-de-C-pia-de-VSP-GEST-O-removebg-preview.png" alt="VSP" class="h-10 brightness-0 invert opacity-50">
+                <span class="text-slate-500 text-sm">| Transformação Comercial</span>
             </div>
-            <div class="border-t border-white/10 pt-8 text-center text-xs text-slate-500">
-                <p>&copy; 2024 VSP Gestão Soluções Comerciais. Todos os direitos reservados.</p>
+            <div class="flex gap-6">
+                <a href="#" class="text-slate-500 hover:text-vsp-orange transition"><i class="fab fa-instagram text-xl"></i></a>
+                <a href="#" class="text-slate-500 hover:text-vsp-orange transition"><i class="fab fa-linkedin text-xl"></i></a>
             </div>
+        </div>
+        <div class="text-center mt-12 text-xs text-slate-700">
+            &copy; 2024 VSP Gestão Soluções Comerciais. Todos os direitos reservados.
         </div>
     </footer>
 
-    <!-- Scripts -->
     <script>
         const btn = document.getElementById('mobile-menu-btn');
         const menu = document.getElementById('mobile-menu');
@@ -500,15 +538,12 @@
         btn.addEventListener('click', () => {
             menu.classList.toggle('hidden');
         });
-
-        const navbar = document.getElementById('navbar');
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 50) {
-                navbar.classList.add('shadow-md', 'bg-white/95');
-                navbar.classList.remove('py-4');
-            } else {
-                navbar.classList.remove('shadow-md');
-            }
+        
+        // Fechar menu ao clicar em link
+        menu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
         });
     </script>
 </body>
