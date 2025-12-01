@@ -159,15 +159,22 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8 flex flex-col md:flex-row justify-between items-end gap-4">
             <div>
                 <h2 class="text-3xl font-bold text-white mb-2">Nossas Soluções</h2>
-                <p class="text-slate-400 max-w-xl">Do diagnóstico estratégico à terceirização completa do time. Arraste para o lado para ver todos os produtos.</p>
+                <p class="text-slate-400 max-w-xl">Do diagnóstico estratégico à terceirização completa do time.</p>
             </div>
-            <div class="text-vsp-orange animate-pulse hidden md:block">
-                <i class="fas fa-arrow-right"></i> Arraste
+            
+            <!-- Botões de Navegação -->
+            <div class="flex items-center gap-4">
+                <button id="scrollLeft" class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center text-white hover:bg-vsp-orange hover:border-vsp-orange transition shadow-lg active:scale-95">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button id="scrollRight" class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center text-white hover:bg-vsp-orange hover:border-vsp-orange transition shadow-lg active:scale-95">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
             </div>
         </div>
 
         <!-- Scroll Container -->
-        <div class="flex overflow-x-auto gap-6 pb-12 px-4 sm:px-6 lg:px-8 snap-x mandatory no-scrollbar">
+        <div id="products-container" class="flex overflow-x-auto gap-6 pb-12 px-4 sm:px-6 lg:px-8 snap-x mandatory no-scrollbar">
             
             <!-- Card 1: Marketing -->
             <div class="min-w-[320px] md:min-w-[380px] bg-vsp-card rounded-2xl p-8 border border-white/5 hover:border-vsp-orange/50 transition duration-300 snap-center flex flex-col justify-between group">
@@ -545,6 +552,58 @@
                 menu.classList.add('hidden');
             });
         });
+
+        // Lógica dos Botões de Scroll Lateral + AutoPlay
+        const container = document.getElementById('products-container');
+        const leftBtn = document.getElementById('scrollLeft');
+        const rightBtn = document.getElementById('scrollRight');
+
+        if(container && leftBtn && rightBtn) {
+            // Manual Scroll
+            leftBtn.addEventListener('click', () => {
+                container.scrollBy({ left: -360, behavior: 'smooth' });
+                resetAutoScroll();
+            });
+            
+            rightBtn.addEventListener('click', () => {
+                container.scrollBy({ left: 360, behavior: 'smooth' });
+                resetAutoScroll();
+            });
+
+            // Auto Play Logic
+            let autoScrollInterval;
+            const scrollAmount = 380; // Approximate card width + gap
+            const delay = 3500; // 3.5 seconds
+
+            function startAutoScroll() {
+                autoScrollInterval = setInterval(() => {
+                    // Check if we are near the end
+                    if (container.scrollLeft + container.clientWidth >= container.scrollWidth - 10) {
+                         container.scrollTo({ left: 0, behavior: 'smooth' });
+                    } else {
+                         container.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+                    }
+                }, delay);
+            }
+
+            function stopAutoScroll() {
+                clearInterval(autoScrollInterval);
+            }
+
+            function resetAutoScroll() {
+                stopAutoScroll();
+                startAutoScroll();
+            }
+
+            // Start functionality
+            startAutoScroll();
+
+            // Pause interactions
+            container.addEventListener('mouseenter', stopAutoScroll);
+            container.addEventListener('mouseleave', startAutoScroll);
+            container.addEventListener('touchstart', stopAutoScroll);
+            container.addEventListener('touchend', () => setTimeout(startAutoScroll, 3000));
+        }
     </script>
 </body>
 </html>
